@@ -1,0 +1,7 @@
+<div class="panel p-3"><div class="row g-2 mb-3">
+<div class="col-md-6"><input id="q" class="form-control" placeholder="Search IP, user, event or message..."></div>
+<div class="col-6 col-md-3"><select id="label" class="form-select"><option value="">All logs</option><option>Normal</option><option>Suspicious</option></select></div>
+<div class="col-6 col-md-3 text-end"><span id="pageInfo" class="text-muted small"></span></div></div>
+<div class="table-responsive"><table class="table table-dark table-hover align-middle small mb-2"><thead><tr><th>Time</th><th>IP</th><th>User</th><th>Event</th><th>Status</th><th>Result</th><th>Score</th></tr></thead><tbody id="logBody"></tbody></table></div>
+<div class="d-flex gap-2"><button class="btn btn-sm btn-outline-info" id="prev">&laquo; Prev</button><button class="btn btn-sm btn-outline-info" id="next">Next &raquo;</button></div></div>
+<div class="modal fade" id="logModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content panel"><div class="modal-header"><h5 class="modal-title">Log details</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><dl class="row mb-0" id="logDetail"></dl></div></div></div></div>

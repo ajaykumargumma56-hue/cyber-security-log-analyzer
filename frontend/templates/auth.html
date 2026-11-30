@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block title %}{{ 'Login' if mode=='login' else 'Register' }}{% endblock %}{% block content %}
+<div class="row justify-content-center"><div class="col-md-6 col-lg-4"><div class="panel p-4">
+<h3 class="mb-3">{{ 'Welcome back' if mode=='login' else 'Create account' }}</h3>
+<form method="post" novalidate><input type="hidden" name="csrf_token" value="{{ session.csrf }}">
+<div class="mb-3"><label class="form-label">{{ 'Username or email' if mode=='login' else 'Username' }}</label><input name="username" class="form-control" required maxlength="120" autocomplete="username"></div>
+{% if mode=='register' %}<div class="mb-3"><label class="form-label">Email</label><input type="email" name="email" class="form-control" required maxlength="120"></div>{% endif %}
+<div class="mb-3"><label class="form-label">Password</label><input type="password" name="password" class="form-control" required minlength="{{ 8 if mode=='register' else 1 }}" autocomplete="{{ 'new-password' if mode=='register' else 'current-password' }}">
+{% if mode=='register' %}<div class="form-text">At least 8 characters with letters and digits.</div>{% endif %}</div>
+<button class="btn btn-neon w-100">{{ 'Login' if mode=='login' else 'Register' }}</button></form>
+<p class="small text-muted mt-3 mb-0">{% if mode=='login' %}No account? <a href="{{ url_for('register') }}">Register</a>{% else %}Already registered? <a href="{{ url_for('login') }}">Login</a>{% endif %}</p>
+</div></div></div>{% endblock %}

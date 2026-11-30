@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Security Alerts{% endblock %}{% block content %}
+<h2 class="h4">Security Alerts</h2>
+<div class="btn-group mb-3 flex-wrap" id="sevFilter">{% for s in ['All','Critical','High','Medium','Low'] %}<button class="btn btn-sm btn-outline-info {{ 'active' if s=='All' }}" data-sev="{{ '' if s=='All' else s }}">{{ s }}</button>{% endfor %}</div>
+<div class="panel p-3"><div class="table-responsive"><table class="table table-dark align-middle small mb-0"><thead><tr><th>Alert ID</th><th>Timestamp</th><th>Source IP</th><th>Event type</th><th>Severity</th><th>Description</th><th>Recommended action</th></tr></thead><tbody id="alertBody"></tbody></table></div></div>{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block title %}Reports{% endblock %}{% block content %}
+<h2 class="h4">Log Analysis Reports</h2>
+<div id="rep" class="d-none"><div class="row g-3 mb-3"><div class="col-lg-4"><div class="panel p-3"><h6>Summary</h6><div id="sum" class="small"></div></div></div>
+<div class="col-lg-4"><div class="panel p-3"><h6>Normal vs suspicious</h6><div class="chart-box"><canvas id="cPie"></canvas></div></div></div>
+<div class="col-lg-4"><div class="panel p-3"><h6>Threat categories</h6><div class="chart-box"><canvas id="cBar"></canvas></div></div></div></div></div>
+<div class="panel p-3"><h6>Your analyses</h6>{% if analyses %}<div class="table-responsive"><table class="table table-dark align-middle small mb-0"><thead><tr><th>#</th><th>File</th><th>Date (UTC)</th><th>Logs</th><th>Suspicious</th><th>Critical</th><th>Actions</th></tr></thead><tbody>
+{% for a in analyses %}<tr><td>{{ a.id }}</td><td>{{ a.filename }}</td><td>{{ a.created_at }}</td><td>{{ a.total }}</td><td>{{ a.suspicious }}</td><td>{{ a.critical }}</td><td class="text-nowrap">
+<a class="btn btn-sm btn-outline-info" href="{{ url_for('reports', a=a.id) }}">View</a> <a class="btn btn-sm btn-neon" href="{{ url_for('download', aid=a.id, fmt='pdf') }}">PDF</a> <a class="btn btn-sm btn-outline-success" href="{{ url_for('download', aid=a.id, fmt='csv') }}">CSV</a></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="text-muted mb-0">No reports yet. <a href="{{ url_for('upload') }}">Analyze a log file</a> first.</p>{% endif %}</div>{% endblock %}

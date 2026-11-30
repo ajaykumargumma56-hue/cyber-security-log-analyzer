@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block title %}Home{% endblock %}{% block content %}
+<section class="hero text-center"><span class="tag">AI-POWERED SECURITY ANALYTICS</span>
+<h1 class="display-4 fw-bold mt-3">Detect threats hidden in your <span class="glow">logs</span></h1>
+<p class="lead text-muted mx-auto" style="max-width:700px">Upload system or network logs and let machine learning and a rule engine surface brute-force attacks, injection attempts and anomalous behaviour in seconds.</p>
+<a class="btn btn-neon btn-lg me-2" href="{{ url_for('upload' if session.uid else 'register') }}">{{ 'Analyze logs' if session.uid else 'Get started' }}</a>
+<a class="btn btn-outline-info btn-lg" href="{{ url_for('about') }}">How it works</a></section>
+<div class="row g-3 mt-2">{% for i,t,d in [('&#128196;','Multi-format upload','TXT, CSV and JSON logs parsed safely as data and normalised.'),('&#129302;','ML detection','Isolation Forest anomaly scoring combined with explainable rules.'),('&#128680;','Severity alerts','Low to Critical alerts with recommended defensive actions.'),('&#128202;','Live dashboards','Chart.js pie, bar and line charts plus an activity timeline.'),('&#128196;','PDF &amp; CSV reports','Download full analysis reports for audits and presentations.'),('&#128274;','Secure by design','Hashed passwords, CSRF protection, upload validation and size limits.')] %}
+<div class="col-md-6 col-lg-4"><div class="panel feature h-100"><div class="fs-2">{{ i|safe }}</div><h5>{{ t }}</h5><p class="text-muted mb-0">{{ d }}</p></div></div>{% endfor %}</div>
+{% endblock %}

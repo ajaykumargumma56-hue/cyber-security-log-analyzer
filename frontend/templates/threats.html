@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}Threat Detection{% endblock %}{% block content %}
+<h2 class="h4">ML Threat Detection</h2><p class="text-muted small" id="model">Loading...</p>
+<div class="row g-3 mb-3"><div class="col-lg-5"><div class="panel p-3 h-100"><h6>Threat prediction by source IP</h6><div class="table-responsive"><table class="table table-dark small mb-0"><thead><tr><th>IP</th><th>Risk</th><th>Predicted</th></tr></thead><tbody id="ips"></tbody></table></div></div></div>
+<div class="col-lg-7"><div class="panel p-3 h-100"><h6>Detected threat categories</h6><div class="chart-box"><canvas id="cBar"></canvas></div></div></div></div>
+<h5>Classified logs <span class="small text-muted">(sorted by anomaly score)</span></h5>{% include '_logs.html' %}{% endblock %}

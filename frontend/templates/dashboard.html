@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block title %}Dashboard{% endblock %}{% block content %}
+<div id="empty" class="d-none panel text-center p-5"><h4>No analysis yet</h4><p class="text-muted">Upload a log file or load the demo dataset to see your dashboard.</p><a class="btn btn-neon" href="{{ url_for('upload') }}">Upload logs</a></div>
+<div id="main"><h2 class="h4 mb-1">Security Dashboard</h2><p class="text-muted small" id="src">Loading...</p>
+<div class="row g-3 mb-3">{% for id,l,c in [('s-total','Total logs analyzed','blue'),('s-normal','Normal activities','green'),('s-sus','Suspicious activities','orange'),('s-crit','Critical security events','red')] %}
+<div class="col-6 col-lg-3"><div class="panel stat {{ c }}"><div class="lbl">{{ l }}</div><div class="num" id="{{ id }}">0</div></div></div>{% endfor %}</div>
+<div class="row g-3 mb-3"><div class="col-lg-8"><div class="panel p-3"><h6>Daily log analysis</h6><div class="chart-box"><canvas id="cLine"></canvas></div></div></div>
+<div class="col-lg-4"><div class="panel p-3"><h6>Normal vs suspicious</h6><div class="chart-box"><canvas id="cPie"></canvas></div></div></div></div>
+<div class="row g-3 mb-3"><div class="col-lg-6"><div class="panel p-3"><h6>Threat detection statistics</h6><div class="chart-box"><canvas id="cBar"></canvas></div></div></div>
+<div class="col-lg-6"><div class="panel p-3"><h6>Recent security events</h6><ul class="timeline" id="timeline"></ul></div></div></div>
+<div class="panel p-3"><h6>Top source IPs by risk</h6><div class="table-responsive"><table class="table table-dark small mb-0"><thead><tr><th>IP</th><th>Events</th><th>Suspicious</th><th>Max score</th><th>Threat</th></tr></thead><tbody id="ips"></tbody></table></div></div></div>
+{% endblock %}
