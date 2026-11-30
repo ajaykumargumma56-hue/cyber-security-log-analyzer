@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CyberSentinel - Cybersecurity Log Analyzer (Flask + scikit-learn)
 
 ## Folder structure
@@ -47,3 +48,6 @@ For deployment: run behind HTTPS with a production server (gunicorn/waitress) an
 
 ## Important limitations before real deployment
 This is a student prototype, not a production SOC product. Add login rate limiting, stronger operational logging, automated tests, and a production secret-management strategy before deployment. The anomaly model is fitted separately to each uploaded file and is unsupervised; the demo counts are not accuracy measurements. Timestamps are normalized to UTC, so the off-hours rule currently evaluates UTC hours rather than each user's local timezone. Validate results with labeled data before making claims about precision, recall or accuracy.
+=======
+# cyber-security-log-analyzer
+>>>>>>> 6222a3a2eaffbecc3c5c45d185d26c2e3b85c492
